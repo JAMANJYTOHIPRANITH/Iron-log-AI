@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_text_styles.dart';
+import '../../../../shared/widgets/app_shell.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -27,9 +28,15 @@ class _SplashPageState extends State<SplashPage> {
     });
 
     Timer(const Duration(seconds: 3), () {
-      // Navigation will be added later.
-    });
-  }
+      if (!mounted) return;
+
+      Navigator.of(context).pushReplacement(
+       MaterialPageRoute(
+        builder: (_) => const AppShell(),
+      ),
+    );
+  });;
+}
 
   @override
   Widget build(BuildContext context) {
