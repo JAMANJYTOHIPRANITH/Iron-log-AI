@@ -1,17 +1,20 @@
+import '../../../../core/database/database_service.dart';
 import '../models/workout_model.dart';
 
 class WorkoutRepository {
-  final List<WorkoutModel> _workouts = [];
+  final DatabaseService _databaseService = DatabaseService.instance;
 
-  List<WorkoutModel> getAllWorkouts() {
-    return _workouts;
+  Future<void> addWorkout(WorkoutModel workout) async {
+    await _databaseService.insertWorkout(
+      label: workout.muscleGroup,
+      status: workout.status.name,
+      createdAt: workout.date.toIso8601String(),
+      startedAt: workout.startedAt?.toIso8601String(),
+      finishedAt: workout.finishedAt?.toIso8601String(),
+    );
   }
 
-  void addWorkout(WorkoutModel workout) {
-    _workouts.add(workout);
-  }
-
-  void deleteWorkout(String id) {
-    _workouts.removeWhere((workout) => workout.id == id);
+  Future<List<Map<String, dynamic>>> getAllWorkouts() async {
+    return await _databaseService.getAllWorkouts();
   }
 }

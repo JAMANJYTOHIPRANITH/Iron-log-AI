@@ -5,7 +5,7 @@ class ExerciseSetModel {
 
   final int reps;
 
-  final bool completed;
+  final bool isCompleted;
 
   final int restSeconds;
 

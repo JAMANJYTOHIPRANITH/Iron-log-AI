@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_text_styles.dart';
-import '../../../../shared/widgets/app_shell.dart';
+import '../../../../app/app_shell.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -19,6 +19,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
 
+    // Fade in logo
     Future.delayed(const Duration(milliseconds: 300), () {
       if (mounted) {
         setState(() {
@@ -27,16 +28,24 @@ class _SplashPageState extends State<SplashPage> {
       }
     });
 
+    // Navigate after 3 seconds
     Timer(const Duration(seconds: 3), () {
       if (!mounted) return;
 
       Navigator.of(context).pushReplacement(
-       MaterialPageRoute(
-        builder: (_) => const AppShell(),
-      ),
-    );
-  });;
-}
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 400),
+          pageBuilder: (_, __, ___) => const AppShell(),
+          transitionsBuilder: (_, animation, __, child) {
+            return FadeTransition(
+              opacity: animation,
+              child: child,
+            );
+          },
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

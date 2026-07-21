@@ -1,6 +1,7 @@
 import 'exercise_set_model.dart';
+
 class ExerciseModel {
-  final String id;
+  final int? id;
 
   final String name;
 
